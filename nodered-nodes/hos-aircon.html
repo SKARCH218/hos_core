@@ -1,0 +1,44 @@
+<script type="text/javascript">
+  RED.nodes.registerType('hos-aircon', {
+    category: 'HOS',
+    color: '#00c389',
+    defaults: {
+      name: { value: '' },
+      action: { value: 'on' },
+      fan: { value: 'both' }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'fan.png',
+    label: function () {
+      return this.name || '에어컨 ' + this.fan + ' ' + this.action;
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="hos-aircon">
+  <div class="form-row">
+    <label for="node-input-name">이름</label>
+    <input type="text" id="node-input-name" placeholder="(선택)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-action">동작</label>
+    <select id="node-input-action">
+      <option value="on">켜기 (on)</option>
+      <option value="off">끄기 (off)</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-fan">팬</label>
+    <select id="node-input-fan">
+      <option value="both">상단+하단</option>
+      <option value="upper">상단만</option>
+      <option value="lower">하단만</option>
+    </select>
+  </div>
+</script>
+
+<script type="text/html" data-help-name="hos-aircon">
+  <p>거실 스탠드 에어컨의 상단/하단 팬을 제어합니다.</p>
+  <p><code>msg.payload</code>의 <code>action</code>, <code>fan</code>이 설정값보다 우선합니다.</p>
+</script>

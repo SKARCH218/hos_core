@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>HOS</title>
+<meta name="theme-color" content="#0071e3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HOS">
+<link rel="stylesheet" href="/app-mobile.css">
+</head>
+<body class="view-home">
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <div class="brand-name">HOS</div>
+      <div class="brand-sub" id="homeLine">집에 연결하는 중…</div>
+    </div>
+  </div>
+  <button type="button" class="wake-pill" id="wakePill" aria-pressed="false">항상 듣기</button>
+</header>
+
+<main>
+  <!-- ===== 집 — 처음 보이는 화면 =====
+       관객이 폰을 집어 들면 집의 지금 모습이 먼저 보여야 한다.
+       말을 건 결과가 여기서 바뀌는 걸 보는 것이 이 앱의 쓸모다. -->
+  <section class="view" id="viewHome">
+    <!-- 집이 먼저 건넨 말. 집 화면 맨 위에 둔다 — HOS의 핵심이 여기다. -->
+    <section class="card suggest" id="suggestCard" hidden>
+      <div class="suggest-badge" id="suggestBadge">먼저 제안</div>
+      <p class="suggest-text" id="suggestText"></p>
+      <p class="suggest-reason" id="suggestReason"></p>
+      <div class="row">
+        <button type="button" class="btn primary" id="suggestYes">그렇게 해줘</button>
+        <button type="button" class="btn ghost" id="suggestNo">괜찮아</button>
+      </div>
+    </section>
+
+    <section class="glance">
+      <h2>기기 — 눌러서 켜고 끄기</h2>
+      <div id="glanceList" class="glance-list">불러오는 중…</div>
+      <!-- 거절당한 이유를 적는 자리. 인덕션 원격 켜기는 안전 설정으로 막혀 있다. -->
+      <p class="glance-note" id="glanceNote" hidden></p>
+    </section>
+  </section>
+
+  <!-- ===== 대화 =====
+       주고받은 말이 쌓이는 자리. 마지막 한 마디만 두면 명령 하나를 끝낸 뒤
+       그 전에 무엇을 했는지가 사라져서, 한 문장이 기기 여럿을 움직였다는 것을
+       보여줄 방법이 없다. -->
+  <section class="view" id="viewChat" hidden>
+    <div class="thread" id="thread" aria-live="polite">
+      <p class="thread-empty" id="threadEmpty">집에 말을 걸어 보세요.<br>마이크를 누른 채로 말하거나, 적어서 보내면 됩니다.</p>
+    </div>
+    <!-- 관객 명령 여섯 개를 눌러서 바로 보낸다.
+         전시장이 시끄러워 받아쓰기가 틀릴 때, 지금은 손으로 타자를 치는 수밖에
+         없었다. 번호는 테이블에 세워 둘 인쇄물(관객용 01)과 같은 번호다 —
+         관객이 "2번이요" 하면 2번을 누르면 된다.
+         아이패드 폭(768px 이상)에서만 뜬다. 폰은 화면이 짧아 대화가 밀린다. -->
+    <section class="cmd-strip" aria-label="예시 명령">
+      <p class="cmd-strip-head">눌러서 바로 보내기</p>
+      <div class="cmd-strip-row" id="cmdStrip"></div>
+    </section>
+  </section>
+</main>
+
+<!-- 음성이 주인공이므로 화면 아래 고정. 엄지로 닿는 자리다. -->
+<footer class="mic-dock">
+  <!-- 음량 계기. 막대가 표식을 넘어야 말로 인식된다 — 부스에서 눈으로 확인하는 용도.
+       집 화면에서도 남겨 둔다: '항상 듣기'를 켜 놓고 집을 보는 동안에도
+       소리가 잡히는지 확인할 수 있어야 한다. -->
+  <div class="wake-meter" id="wakeMeter" hidden>
+    <div class="wake-meter-bar"><i id="wakeMeterFill"></i><s id="wakeMeterMark"></s></div>
+    <span class="wake-meter-txt" id="wakeMeterTxt">주변 소음을 재는 중…</span>
+  </div>
+  <p class="mic-hint" id="micHint">마이크를 누른 채로 말하세요</p>
+  <div class="dock-row">
+    <!-- 글로도 보낼 수 있어야 한다. 전시장 소음에 받아쓰기가 틀리면
+         지금은 손 쓸 방법이 없고, 심사위원이 직접 적어 보고 싶을 수도 있다. -->
+    <input type="text" id="chatInput" class="chat-input" placeholder="집에 말 걸기"
+           autocomplete="off" enterkeyhint="send">
+    <button type="button" class="mic" id="micBig" aria-label="음성 명령">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/>
+      </svg>
+    </button>
+    <button type="button" class="send" id="chatSend" aria-label="보내기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h13M12 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </div>
+</footer>
+
+<nav class="tabbar">
+  <button type="button" class="tab on" id="tabHome" aria-label="집">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/>
+    </svg>
+    집
+  </button>
+  <button type="button" class="tab" id="tabChat" aria-label="대화">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 12a8 8 0 0 1-8 8H4l2.2-2.6A8 8 0 1 1 20 12Z"/>
+    </svg>
+    대화<span class="badge" id="chatBadge" hidden></span>
+  </button>
+</nav>
+
+<audio id="tts" hidden></audio>
+<script src="/wake-gate.js"></script>
+<script src="/wake-speech.js"></script>
+<script src="/app-mobile.js"></script>
+</body>
+</html>

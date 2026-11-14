@@ -1,0 +1,53 @@
+<script type="text/javascript">
+  RED.nodes.registerType('hos-light', {
+    category: 'HOS',
+    color: '#00c389',
+    defaults: {
+      name: { value: '' },
+      room: { value: '' },
+      action: { value: 'on' },
+      brightness: { value: '' },
+      color: { value: '' }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'light.png',
+    label: function () {
+      return this.name || (this.room ? this.room + ' 조명 ' + this.action : '조명 제어');
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="hos-light">
+  <div class="form-row">
+    <label for="node-input-name">이름</label>
+    <input type="text" id="node-input-name" placeholder="(선택)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-room">방 id</label>
+    <input type="text" id="node-input-room" placeholder="livingroom / bedroom / kitchen">
+  </div>
+  <div class="form-row">
+    <label for="node-input-action">동작</label>
+    <select id="node-input-action">
+      <option value="on">켜기 (on)</option>
+      <option value="off">끄기 (off)</option>
+      <option value="dim">밝기 조절 (dim)</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-brightness">밝기</label>
+    <input type="number" id="node-input-brightness" min="0" max="100" placeholder="0~100 (선택)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-color">색상</label>
+    <input type="text" id="node-input-color" placeholder="warm / cool / red ... (선택)">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="hos-light">
+  <p>HOS에 등록된 방의 조명을 제어합니다.</p>
+  <p><code>msg.payload</code>에 <code>room</code>, <code>action</code>, <code>brightness</code>,
+     <code>color</code>를 넣으면 설정값보다 우선합니다.</p>
+  <p>결과는 <code>msg.payload</code>로 나갑니다 (<code>success</code>, <code>message</code> 포함).</p>
+</script>

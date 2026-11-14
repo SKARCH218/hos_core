@@ -1,0 +1,13 @@
+{
+  "name": "node-red-contrib-hos",
+  "version": "1.0.0",
+  "description": "HOS(Home Operating System) 기기 제어 노드",
+  "license": "MIT",
+  "node-red": {
+    "nodes": {
+      "hos-light": "hos-light.js",
+      "hos-aircon": "hos-aircon.js",
+      "hos-washer": "hos-washer.js"
+    }
+  }
+}

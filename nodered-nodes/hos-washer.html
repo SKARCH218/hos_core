@@ -1,0 +1,60 @@
+<script type="text/javascript">
+  RED.nodes.registerType('hos-washer', {
+    category: 'HOS',
+    color: '#00c389',
+    defaults: {
+      name: { value: '' },
+      action: { value: '' },
+      course: { value: '' },
+      door: { value: '' },
+      progress: { value: '' }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'db.png',
+    label: function () {
+      return this.name || '세탁기 제어';
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="hos-washer">
+  <div class="form-row">
+    <label for="node-input-name">이름</label>
+    <input type="text" id="node-input-name" placeholder="(선택)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-action">전원</label>
+    <select id="node-input-action">
+      <option value="">변경 안 함</option>
+      <option value="on">켜기 (on)</option>
+      <option value="off">끄기 (off)</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-course">코스</label>
+    <select id="node-input-course">
+      <option value="">변경 안 함</option>
+      <option value="standard">표준</option>
+      <option value="bedding">이불</option>
+      <option value="power">강력</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-door">도어</label>
+    <select id="node-input-door">
+      <option value="">변경 안 함</option>
+      <option value="open">열림</option>
+      <option value="closed">닫힘</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-progress">진행률</label>
+    <input type="number" id="node-input-progress" min="0" max="100" placeholder="0~100 (선택)">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="hos-washer">
+  <p>테스트 세탁기의 전원·코스·도어·진행률을 개별적으로 설정합니다.</p>
+  <p>비워둔 항목은 변경하지 않습니다. <code>msg.payload</code>가 설정값보다 우선합니다.</p>
+</script>

@@ -1,0 +1,422 @@
+{
+  "rooms": [
+    {
+      "id": "entrance",
+      "name": "현관",
+      "devices": [
+        {
+          "id": "entrance_light",
+          "type": "light",
+          "name": "현관 조명",
+          "protocol": "pico",
+          "room": "entrance",
+          "node": "pico1"
+        }
+      ]
+    },
+    {
+      "id": "livingroom",
+      "name": "거실",
+      "devices": [
+        {
+          "id": "livingroom_light",
+          "type": "light",
+          "name": "거실 조명",
+          "protocol": "pico",
+          "room": "livingroom",
+          "node": "pico1"
+        },
+        {
+          "id": "corridor_light",
+          "type": "light",
+          "name": "복도 조명",
+          "protocol": "pico",
+          "room": "livingroom",
+          "node": "pico1"
+        },
+        {
+          "id": "livingroom_tv",
+          "type": "tv",
+          "name": "거실 TV",
+          "protocol": "uno_r4",
+          "room": "livingroom",
+          "node": "tv"
+        },
+        {
+          "id": "livingroom_curtain",
+          "type": "curtain",
+          "name": "거실 커튼",
+          "protocol": "pico",
+          "room": "livingroom",
+          "node": "picoB"
+        }
+      ]
+    },
+    {
+      "id": "bath1",
+      "name": "화장실1",
+      "devices": [
+        {
+          "id": "bath1_light",
+          "type": "light",
+          "name": "화장실1 조명",
+          "protocol": "pico",
+          "room": "bath1",
+          "node": "pico1"
+        }
+      ]
+    },
+    {
+      "id": "room1",
+      "name": "방1",
+      "devices": [
+        {
+          "id": "room1_light",
+          "type": "light",
+          "name": "방1 조명",
+          "protocol": "pico",
+          "room": "room1",
+          "node": "pico1"
+        },
+        {
+          "id": "room1_stand",
+          "type": "light",
+          "name": "방1 스탠드조명",
+          "protocol": "pico",
+          "room": "room1",
+          "node": "picoB"
+        }
+      ]
+    },
+    {
+      "id": "room2",
+      "name": "방2",
+      "devices": [
+        {
+          "id": "room2_light",
+          "type": "light",
+          "name": "방2 조명",
+          "protocol": "pico",
+          "room": "room2",
+          "node": "pico1"
+        },
+        {
+          "id": "room2_stand",
+          "type": "light",
+          "name": "방2 스탠드조명",
+          "protocol": "pico",
+          "room": "room2",
+          "node": "picoB"
+        },
+        {
+          "id": "room2_curtain",
+          "type": "curtain",
+          "name": "방2 커튼",
+          "protocol": "pico",
+          "room": "room2",
+          "node": "picoB"
+        }
+      ]
+    },
+    {
+      "id": "masterbedroom",
+      "name": "안방",
+      "devices": [
+        {
+          "id": "masterbedroom_light",
+          "type": "light",
+          "name": "안방 조명",
+          "protocol": "pico",
+          "room": "masterbedroom",
+          "node": "pico1"
+        }
+      ]
+    },
+    {
+      "id": "balcony",
+      "name": "베란다",
+      "devices": [
+        {
+          "id": "balcony_light",
+          "type": "light",
+          "name": "베란다 조명",
+          "protocol": "pico",
+          "room": "balcony",
+          "node": "pico1"
+        },
+        {
+          "id": "balcony_curtain",
+          "type": "curtain",
+          "name": "베란다 커튼",
+          "protocol": "pico",
+          "room": "balcony",
+          "node": "picoB"
+        }
+      ]
+    },
+    {
+      "id": "shelter",
+      "name": "대피공간",
+      "devices": [
+        {
+          "id": "shelter_light",
+          "type": "light",
+          "name": "대피공간 조명",
+          "protocol": "pico",
+          "room": "shelter",
+          "node": "pico2"
+        },
+        {
+          "id": "shelter_curtain",
+          "type": "curtain",
+          "name": "대피공간 커튼",
+          "protocol": "pico",
+          "room": "shelter",
+          "node": "picoB"
+        }
+      ]
+    },
+    {
+      "id": "bath2",
+      "name": "화장실2",
+      "devices": [
+        {
+          "id": "bath2_light",
+          "type": "light",
+          "name": "화장실2 조명",
+          "protocol": "pico",
+          "room": "bath2",
+          "node": "pico2"
+        }
+      ]
+    },
+    {
+      "id": "dressroom",
+      "name": "드레스룸",
+      "devices": [
+        {
+          "id": "dressroom_light",
+          "type": "light",
+          "name": "드레스룸 조명",
+          "protocol": "pico",
+          "room": "dressroom",
+          "node": "pico2"
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "창고",
+      "devices": [
+        {
+          "id": "storage_light",
+          "type": "light",
+          "name": "창고 조명",
+          "protocol": "pico",
+          "room": "storage",
+          "node": "pico2"
+        },
+        {
+          "id": "storage_stand",
+          "type": "light",
+          "name": "창고 스탠드조명",
+          "protocol": "pico",
+          "room": "storage",
+          "node": "picoB"
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": "세탁실",
+      "devices": [
+        {
+          "id": "laundry_light",
+          "type": "light",
+          "name": "세탁실 조명",
+          "protocol": "pico",
+          "room": "laundry",
+          "node": "pico2"
+        },
+        {
+          "id": "laundry_curtain",
+          "type": "curtain",
+          "name": "세탁실 커튼",
+          "protocol": "pico",
+          "room": "laundry",
+          "node": "picoA"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "부엌",
+      "devices": [
+        {
+          "id": "kitchen_light",
+          "type": "light",
+          "name": "부엌 조명",
+          "protocol": "pico",
+          "room": "kitchen",
+          "node": "pico2"
+        },
+        {
+          "id": "kitchen_curtain",
+          "type": "curtain",
+          "name": "부엌 커튼",
+          "protocol": "pico",
+          "room": "kitchen",
+          "node": "picoA"
+        }
+      ]
+    }
+  ],
+  "standalone_devices": [
+    {
+      "id": "aircon",
+      "type": "aircon",
+      "name": "에어컨",
+      "protocol": "pico",
+      "room": "livingroom",
+      "node": "picoB"
+    },
+    {
+      "id": "induction",
+      "type": "induction",
+      "name": "인덕션",
+      "protocol": "pico",
+      "room": "kitchen",
+      "node": "picoA"
+    },
+    {
+      "id": "washer",
+      "type": "washer",
+      "name": "세탁기",
+      "protocol": "pico",
+      "room": "laundry",
+      "node": "picoA"
+    },
+    {
+      "id": "dryer",
+      "type": "dryer",
+      "name": "건조기",
+      "protocol": "pico",
+      "room": "laundry",
+      "node": "picoA"
+    },
+    {
+      "id": "rangehood",
+      "type": "appliance",
+      "name": "레인지후드",
+      "protocol": "pico",
+      "room": "kitchen",
+      "node": "picoA",
+      "hint": "요리할 때 연기와 냄새를 빨아냅니다. 인덕션을 켤 때 같이 켜면 좋습니다."
+    },
+    {
+      "id": "gas_valve",
+      "type": "appliance",
+      "name": "가스차단기",
+      "protocol": "pico",
+      "room": "kitchen",
+      "node": "picoA",
+      "hint": "켜는 쪽이 가스를 잠그는 쪽입니다. '가스 잠가줘' · '가스 차단해'는 on, 다시 쓰게 열어 달라는 말은 off 입니다."
+    },
+    {
+      "id": "microwave",
+      "type": "appliance",
+      "name": "전자레인지",
+      "protocol": "pico",
+      "room": "kitchen",
+      "node": "picoA"
+    },
+    {
+      "id": "airfryer",
+      "type": "appliance",
+      "name": "에어프라이기",
+      "protocol": "pico",
+      "room": "kitchen",
+      "node": "picoA"
+    },
+    {
+      "id": "ricecooker",
+      "type": "appliance",
+      "name": "밥솥",
+      "protocol": "pico",
+      "room": "kitchen",
+      "node": "picoA"
+    },
+    {
+      "id": "boiler",
+      "type": "appliance",
+      "name": "보일러",
+      "protocol": "pico",
+      "room": "laundry",
+      "node": "picoA",
+      "hint": "집을 따뜻하게 하는 난방 기기입니다. 바닥을 데웁니다."
+    },
+    {
+      "id": "heater",
+      "type": "appliance",
+      "name": "히터",
+      "protocol": "pico",
+      "room": "livingroom",
+      "node": "picoB",
+      "hint": "집을 따뜻하게 하는 난방 기기입니다. '춥다' · '으슬으슬하다'에는 에어컨이 아니라 이것을 켜세요."
+    },
+    {
+      "id": "humidifier",
+      "type": "appliance",
+      "name": "가습기",
+      "protocol": "pico",
+      "room": "kitchen",
+      "node": "picoB",
+      "hint": "공기를 촉촉하게 합니다. '건조하다'는 말에는 이것입니다."
+    },
+    {
+      "id": "dehumidifier",
+      "type": "appliance",
+      "name": "제습기",
+      "protocol": "pico",
+      "room": "kitchen",
+      "node": "picoB",
+      "hint": "공기의 물기를 걷어냅니다. '습하다' · '꿉꿉하다'는 말에는 이것입니다."
+    },
+    {
+      "id": "airpurifier",
+      "type": "appliance",
+      "name": "공기청정기",
+      "protocol": "pico",
+      "room": "livingroom",
+      "node": "picoB",
+      "hint": "공기를 걸러냅니다. 이 집에는 공기질 센서가 없으니 '공기질이 좋다' · '나쁘다' 처럼 측정한 듯이 말하지 마세요 — 모릅니다."
+    },
+    {
+      "id": "aquarium",
+      "type": "appliance",
+      "name": "수족관",
+      "protocol": "pico",
+      "room": "livingroom",
+      "node": "picoB",
+      "hint": "수족관 조명과 여과기입니다. 집 안 조명을 다 끌 때 이것까지 끄지는 마세요 — 물고기가 삽니다."
+    },
+    {
+      "id": "vanity",
+      "type": "appliance",
+      "name": "화장대",
+      "protocol": "pico",
+      "room": "masterbedroom",
+      "node": "picoB",
+      "hint": "안방 화장대 조명입니다."
+    },
+    {
+      "id": "shower",
+      "type": "appliance",
+      "name": "샤워부스",
+      "protocol": "pico",
+      "room": "bath2",
+      "node": "picoB",
+      "hint": "화장실2 샤워부스 조명입니다."
+    }
+  ]
+}

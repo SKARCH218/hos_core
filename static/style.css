@@ -1,0 +1,1260 @@
+/* HOS 관제 콘솔 - OGQ 디자인 시스템 토큰 기반 다크 테마
+   (토큰 hex 값은 기존과 동일하고, 시맨틱 별칭만 밝은 표면 -> 어두운 표면으로 재배치했다) */
+
+:root {
+  /* --- OGQ 토큰 (design-system/web/ogq-tokens.css에서 발췌, 값 변경 없음) --- */
+  --ogq-color-mono-990: #262d2e;
+  --ogq-color-mono-900: #333e40;
+  --ogq-color-mono-800: #465357;
+  --ogq-color-mono-700: #57676b;
+  --ogq-color-mono-600: #6c7e84;
+  --ogq-color-mono-500: #7c9295;
+  --ogq-color-mono-400: #899c9f;
+  --ogq-color-mono-300: #92a5a8;
+  --ogq-color-mono-200: #a7b6b9;
+  --ogq-color-mono-100: #d8dfdf;
+  --ogq-color-mono-080: #edf1f1;
+  --ogq-color-mono-050: #f3f6f6;
+  --ogq-color-mono-030: #f9fbfb;
+  --ogq-color-mono-010: #fcfdfd;
+  --ogq-color-mono-000: #ffffff;
+
+  --ogq-color-primary-700: #00b57f;
+  --ogq-color-primary-600: #00c389;
+  --ogq-color-primary-500: #00c389;
+  --ogq-color-primary-080: #c8efe2;
+  --ogq-color-primary-030: #eefbf6;
+
+  --ogq-color-secondary-600: #703fe4;
+  --ogq-color-secondary-700: #5b1dcd;
+
+  --ogq-color-semantic-error-default: #e21235;
+  --ogq-color-semantic-error-dark: #c90e2e;
+  --ogq-color-semantic-error-light: #ffe2e4;
+  --ogq-color-semantic-warning-default: #ff9800;
+  --ogq-color-semantic-warning-light: #fff3e0;
+
+  --ogq-radius-sm: 4px;
+  --ogq-radius-md: 8px;
+  --ogq-radius-lg: 12px;
+  --ogq-radius-xl: 16px;
+  --ogq-radius-full: 1000px;
+
+  --ogq-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Pretendard Variable', Pretendard, system-ui,
+    Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --ogq-font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* ===== 라이트 테마 (apple.com · toss) =====
+     이전엔 애플 다크 + 글래스모피즘이었다. 전시장 조명 아래 가독성과
+     "apple.com / toss처럼" 이라는 요구에 맞춰 밝은 테마로 교체했다.
+     다크 버전은 style.css.dark-backup에 보관.
+
+     글래스모피즘은 의도적으로 뺐다. 밝은 배경 위의 흰 반투명은 유리가 아니라
+     그냥 탁하게 보인다. apple.com과 toss는 둘 다 **불투명한 흰 카드 +
+     아주 얇은 테두리 + 거의 안 보이는 그림자**로 깊이를 만든다. */
+
+  /* 바탕: 애플 특유의 페이지 그레이. 카드(흰색)가 바탕에서 살짝 떠 보인다. */
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f2f4f6;      /* toss의 옅은 회색 — 입력창·비활성 영역 */
+  --surface-3: #e9ecef;
+
+  --border: #e5e5ea;
+  --border-soft: #f0f0f3;
+  --highlight: transparent;  /* 유리 하이라이트는 라이트에서 쓰지 않는다 */
+  --glass-blur: none;
+
+  /* 텍스트: 순흑 대신 애플의 near-black. 눈이 덜 피로하다. */
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --text-dim: #a1a1a6;
+
+  /* 애플 시스템 컬러 (라이트 모드) */
+  --accent: #34c759;          /* green - 켜짐/정상 */
+  --accent-strong: #248a3d;
+  --accent-soft: #e8f8ed;
+  --primary: #0071e3;         /* apple.com CTA 블루 */
+  --primary-soft: #e8f1fd;
+  --secondary: #af52de;       /* purple - AI */
+  --secondary-soft: #f7ecfd;
+  --danger: #ff3b30;
+  --warn: #ff9500;
+  --warn-soft: #fff4e5;
+
+  /* 라운드: toss처럼 넉넉하게 */
+  --r-island: 24px;
+  --r-card: 18px;
+  --r-inner: 12px;
+
+  /* 그림자: 라이트에서는 거의 안 보일 만큼 옅어야 한다.
+     진하면 바로 촌스러워진다. */
+  --shadow-island: 0 1px 3px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+/* hidden 속성이 붙은 요소는 무조건 사라져야 한다.
+   .auth-overlay{display:flex}처럼 클래스에 display를 주면 브라우저 기본
+   [hidden]{display:none}를 이겨버린다. 실제로 로그인 오버레이가 "hidden"인 채로
+   화면 전체를 덮고 모든 클릭을 삼키는 버그가 있었다. 전역으로 못 박아 재발을 막는다. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ogq-font-sans);
+  min-height: 100vh;
+}
+
+.shell { display: flex; min-height: 100vh; }
+
+/* ===== 사이드바 ===== */
+.sidebar {
+  width: 224px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+/* 로고는 먹색 선 그림이다. 연두(--accent)로 칠했더니 흰 바탕에서
+   선이 흐려져 상표가 약해 보였다. 연두는 '켜짐'을 뜻하는 색으로 남겨 둔다. */
+/* HOS 로고 마크. 가는 선 그림이라 글자 H 를 담던 네모(30px)보다 조금 키운다 —
+   같은 크기로 두면 선이 1px 아래로 내려가 흐려 보인다. */
+.brand-mark {
+  width: 34px; height: 34px;
+  flex-shrink: 0;
+  background: var(--text);
+  -webkit-mask: url(/icons/hos-mark.svg) center / contain no-repeat;
+  mask: url(/icons/hos-mark.svg) center / contain no-repeat;
+}
+.brand-name { font-weight: 700; font-size: 15px; letter-spacing: 0.01em; }
+.brand-sub { font-size: 10px; color: var(--text-dim); font-family: var(--ogq-font-mono); }
+
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 10px;
+  border-radius: var(--ogq-radius-md);
+  color: var(--text-muted);
+  font-size: 13px; font-weight: 600; font-family: inherit;
+  background: transparent; border: none; width: 100%;
+  text-align: left; cursor: pointer;
+}
+.nav-item svg { flex-shrink: 0; color: var(--text-dim); }
+.nav-item:not(.disabled):hover { background: var(--surface-2); }
+.nav-item.active { background: var(--surface-2); color: var(--text); }
+.nav-item.active svg { color: var(--accent); }
+.nav-item.disabled { color: var(--ogq-color-mono-600); cursor: default; }
+.nav-item.disabled svg { color: var(--ogq-color-mono-700); }
+.nav-item .nav-label { flex: 1; }
+.nav-soon-badge {
+  font-size: 9.5px; font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--ogq-radius-full);
+  background: var(--warn-soft);
+  color: var(--warn);
+  flex-shrink: 0;
+}
+
+.sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.conn-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-md);
+  padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.conn-row { font-size: 11px; color: var(--text-muted); font-family: var(--ogq-font-mono); }
+.conn-label { font-size: 9.5px; color: var(--text-dim); font-family: var(--ogq-font-sans); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ===== 메인 / 페이지 ===== */
+.main { flex: 1; min-width: 0; padding: 26px 30px 44px; display: flex; flex-direction: column; gap: 20px; }
+.page { display: none; flex-direction: column; gap: 20px; }
+.page.active { display: flex; }
+
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.page-title { font-size: 19px; font-weight: 700; }
+.page-meta { font-size: 11px; color: var(--text-dim); font-family: var(--ogq-font-mono); margin-top: 3px; }
+.status-pill {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-full);
+  padding: 6px 14px 6px 10px;
+  font-size: 12px; font-weight: 600; color: var(--text-muted);
+  font-family: var(--ogq-font-mono);
+}
+.status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.status-pill.stale .dot { background: var(--warn); }
+
+/* ===== 커맨드 바 (마이크 + 텍스트 명령) ===== */
+.cmdbar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--ogq-radius-lg);
+  padding: 8px 10px 8px 8px;
+}
+.mic-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--secondary);
+  border: none; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none; touch-action: none;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.mic-btn svg { pointer-events: none; }
+.mic-btn.recording { background: var(--danger); box-shadow: 0 0 0 6px rgba(226, 18, 53, 0.18); }
+.cmd-input {
+  flex: 1; min-width: 0;
+  background: transparent; border: none;
+  color: var(--text);
+  font-size: 13.5px; font-family: var(--ogq-font-sans);
+}
+.cmd-input::placeholder { color: var(--text-dim); }
+.cmd-input:focus { outline: none; }
+.cmd-send {
+  background: var(--accent);
+  color: var(--ogq-color-mono-990);
+  border: none;
+  border-radius: var(--ogq-radius-md);
+  padding: 9px 16px;
+  font-size: 12.5px; font-weight: 700; font-family: inherit;
+  flex-shrink: 0; cursor: pointer;
+}
+.cmd-send:disabled { opacity: 0.5; cursor: default; }
+.cmd-status { font-size: 12px; color: var(--accent); font-weight: 600; min-height: 1.2em; margin-top: -8px; }
+.cmd-status.error { color: var(--danger); }
+.cmd-hint { font-size: 12px; color: var(--text-muted); margin: 8px 0 0 18px; }
+
+/* ===== 카드 / 그리드 ===== */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 18px; align-items: start; }
+@media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-lg);
+  padding: 18px 20px;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.card-title { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.card-sub { font-size: 11.5px; color: var(--text-dim); }
+
+/* ===== AI 에이전트 코어 카드 ===== */
+.agent-card { display: flex; flex-direction: column; gap: 14px; }
+.agent-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.agent-label { display: flex; align-items: center; gap: 10px; }
+.agent-icon {
+  width: 34px; height: 34px;
+  border-radius: var(--ogq-radius-md);
+  background: var(--secondary-soft);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--secondary); flex-shrink: 0;
+}
+.agent-name { font-size: 15px; font-weight: 700; }
+.agent-sub { font-size: 11px; color: var(--text-dim); font-family: var(--ogq-font-mono); }
+/* 순수 장식용 브랜딩 스트라이프. 실시간 오디오 레벨이 아니므로 애니메이션도 "동작 중" 표시도 하지 않는다. */
+.brand-stripe { display: flex; align-items: flex-end; gap: 3px; height: 22px; opacity: 0.45; }
+.brand-stripe span { width: 4px; border-radius: 2px; background: var(--secondary); }
+.agent-turn { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border-soft); }
+.turn-row { display: flex; gap: 10px; font-size: 12.5px; }
+.turn-tag { flex-shrink: 0; width: 52px; font-size: 10px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; padding-top: 2px; }
+.turn-text { color: var(--text); line-height: 1.5; word-break: break-word; }
+.turn-empty { font-size: 12px; color: var(--text-dim); padding-top: 12px; border-top: 1px solid var(--border-soft); }
+
+/* ===== 시스템 리소스 스탯 카드 ===== */
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-lg);
+  padding: 16px;
+  display: flex; align-items: center; gap: 14px;
+}
+.stat-card.hidden { display: none; }
+.ring { flex-shrink: 0; }
+.ring-value { transition: stroke-dashoffset 0.4s ease; }
+.stat-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat-val { font-size: 17px; font-weight: 700; font-family: var(--ogq-font-mono); }
+.stat-label { font-size: 11px; color: var(--text-dim); }
+
+/* ===== 실시간 로그 패널 ===== */
+.log-panel {
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-md);
+  padding: 12px 14px;
+  font-family: var(--ogq-font-mono);
+  font-size: 11.5px;
+  line-height: 1.9;
+  max-height: 260px;
+  overflow: auto;
+}
+.log-line { white-space: pre-wrap; word-break: break-all; color: var(--text-muted); }
+.log-line .lvl { font-weight: 600; }
+.lvl-info { color: var(--accent); }
+.lvl-warn { color: var(--warn); }
+.lvl-error { color: var(--danger); }
+.lvl-debug, .lvl-trace { color: var(--text-dim); }
+.log-target { color: var(--text-dim); }
+
+/* ===== 기기 한눈에 보기 ===== */
+.glance-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--border-soft); }
+.glance-row:first-child { border-top: none; padding-top: 0; }
+.glance-left { display: flex; align-items: center; gap: 10px; }
+.glance-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--ogq-color-mono-500); }
+.glance-dot.on { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.glance-name { font-size: 12.5px; font-weight: 600; }
+.glance-sub { font-size: 10.5px; color: var(--text-dim); }
+
+/* ===== IoT 커넥터: 툴바 ===== */
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent);
+  color: var(--ogq-color-mono-990);
+  border: none;
+  border-radius: var(--ogq-radius-md);
+  padding: 9px 16px;
+  font-size: 12.5px; font-weight: 700; font-family: inherit;
+  display: flex; align-items: center; gap: 6px; cursor: pointer;
+}
+.search-box {
+  flex: 1; min-width: 180px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-md);
+  padding: 9px 14px;
+  font-size: 12.5px; font-family: inherit;
+  color: var(--text);
+}
+.search-box::placeholder { color: var(--text-dim); }
+.search-box:focus { outline: none; border-color: var(--border); }
+.filter-pills { display: flex; gap: 8px; }
+.pill {
+  padding: 7px 14px;
+  border-radius: var(--ogq-radius-full);
+  font-size: 11.5px; font-weight: 700; font-family: inherit;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.pill.active { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+
+/* ===== IoT 커넥터: 기기 타일 ===== */
+.device-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.device-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-lg);
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.device-card.on { border-color: rgba(0, 195, 137, 0.4); box-shadow: 0 0 0 1px rgba(0, 195, 137, 0.16); }
+.device-card.pending { opacity: 0.55; }
+.dc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.dc-icon {
+  width: 34px; height: 34px;
+  border-radius: var(--ogq-radius-md);
+  background: var(--surface-2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); flex-shrink: 0;
+}
+.device-card.on .dc-icon { background: var(--accent-soft); color: var(--accent); }
+.dc-name { font-size: 13.5px; font-weight: 700; }
+.dc-topic { font-size: 10px; color: var(--text-dim); font-family: var(--ogq-font-mono); word-break: break-all; }
+.dc-sub { font-size: 11px; color: var(--text-muted); }
+.dc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--text-muted); }
+
+.badge { align-self: flex-start; font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: var(--ogq-radius-full); }
+.badge.esp32 { background: var(--accent-soft); color: var(--accent); }
+.badge.matter { background: var(--warn-soft); color: var(--warn); }
+.badge.smartthings { background: var(--secondary-soft); color: var(--secondary); }
+.badge.neutral { background: var(--surface-2); color: var(--text-muted); }
+
+/* ===== 토글 스위치 ===== */
+.toggle-switch { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute; inset: 0;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  transition: 0.15s;
+  border-radius: var(--ogq-radius-full);
+  cursor: pointer;
+}
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  height: 14px; width: 14px;
+  left: 2px; bottom: 2px;
+  background-color: var(--ogq-color-mono-000);
+  transition: 0.15s;
+  border-radius: 50%;
+}
+.toggle-switch input:checked + .toggle-slider { background-color: var(--accent); border-color: var(--accent); }
+.toggle-switch input:checked + .toggle-slider::before { transform: translateX(16px); }
+.toggle-switch input:disabled + .toggle-slider { opacity: 0.4; cursor: not-allowed; }
+
+/* ===== 슬라이더 / 진행바 / 셀렉트 ===== */
+.course-select {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-sm);
+  padding: 6px 8px;
+  font-size: 11.5px; font-family: inherit;
+  color: var(--text);
+}
+.course-select:disabled { opacity: 0.5; }
+.progress-track { width: 100%; height: 5px; border-radius: var(--ogq-radius-full); background: var(--surface-2); overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+
+/* ===== 기기 관리 폼 ===== */
+.section-title { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
+.subsection-title { font-size: 12px; font-weight: 700; color: var(--text); margin: 18px 0 8px; }
+.subsection-title:first-child { margin-top: 0; }
+
+.add-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.add-form input, .field-input {
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  color: var(--text);
+  border-radius: var(--ogq-radius-sm);
+  padding: 8px 10px;
+  font-size: 12.5px; font-family: inherit;
+  flex: 1; min-width: 110px;
+}
+.add-form input::placeholder, .field-input::placeholder { color: var(--text-dim); }
+.add-form input:focus, .field-input:focus { outline: none; border-color: var(--accent); }
+.add-form button, .btn-sm {
+  background: var(--accent);
+  border: none;
+  color: var(--ogq-color-mono-990);
+  border-radius: var(--ogq-radius-sm);
+  padding: 8px 14px;
+  font-size: 12.5px; font-weight: 700; font-family: inherit;
+  cursor: pointer; white-space: nowrap;
+}
+.form-error { color: var(--danger); font-size: 11.5px; margin-top: 6px; width: 100%; }
+.form-hint { color: var(--text-dim); font-size: 11px; margin-top: 6px; width: 100%; line-height: 1.5; }
+.empty-hint { color: var(--text-dim); font-size: 12px; padding: 14px 0; }
+
+.wizard-label { font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase;
+  letter-spacing: 0.04em; margin: 14px 0 6px; }
+.picker-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.picker-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--ogq-radius-md);
+  padding: 10px 14px;
+  font-size: 1.15rem; font-family: inherit;
+  cursor: pointer; color: var(--text);
+  min-width: 62px;
+}
+.picker-card span { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+.picker-card.active { border-color: var(--accent); background: var(--accent-soft); }
+.picker-card.active span { color: var(--accent); }
+.picker-group.compact .picker-card { flex-direction: row; padding: 6px 10px; font-size: 12px; gap: 5px; min-width: auto; }
+
+.room-manage-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-md);
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.room-manage-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+.room-manage-title { font-size: 13.5px; font-weight: 700; }
+.room-manage-id { color: var(--text-dim); font-size: 11px; font-family: var(--ogq-font-mono); margin-left: 6px; }
+.icon-btn {
+  background: transparent;
+  border: 1px solid var(--border-soft);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 11.5px; font-family: inherit;
+  padding: 5px 10px;
+  border-radius: var(--ogq-radius-sm);
+  white-space: nowrap;
+}
+.icon-btn:hover { color: var(--danger); border-color: rgba(226, 18, 53, 0.4); }
+
+/* ===== AI & 시스템 설정 페이지 ===== */
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; align-items: start; }
+.settings-card { display: flex; flex-direction: column; gap: 13px; }
+.settings-card .card-head { margin-bottom: 0; }
+.card-title-row { display: flex; align-items: center; gap: 10px; }
+.card-icon {
+  width: 30px; height: 30px;
+  border-radius: var(--ogq-radius-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.card-icon.sec { background: var(--secondary-soft); color: var(--secondary); }
+.settings-card-title { font-size: 14px; font-weight: 700; }
+
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-label { font-size: 11px; color: var(--text-dim); font-weight: 600; }
+.field-hint { font-size: 10.5px; color: var(--text-dim); line-height: 1.5; }
+.field-input.mono { font-family: var(--ogq-font-mono); font-size: 12px; width: 100%; flex: none; }
+
+.settings-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn-ghost {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  color: var(--text);
+  border-radius: var(--ogq-radius-sm);
+  padding: 9px 14px;
+  font-size: 12px; font-weight: 700; font-family: inherit;
+  cursor: pointer; white-space: nowrap;
+}
+.btn-ghost:hover { border-color: var(--border); }
+.save-note { font-size: 11.5px; color: var(--accent); font-weight: 600; }
+.save-note.error { color: var(--danger); }
+
+/* 핑 결과. 값은 서버가 실제로 잰 왕복 시간이며, 테스트 전에는 아무 상태도 단정하지 않는다. */
+.ping-chip { font-size: 11.5px; font-weight: 600; color: var(--text-muted); font-family: var(--ogq-font-mono); line-height: 1.5; word-break: break-all; }
+.ping-chip.error { color: var(--danger); }
+
+.prompt-textarea {
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-md);
+  color: var(--text);
+  padding: 14px 16px;
+  font-family: var(--ogq-font-mono);
+  font-size: 11.5px; line-height: 1.85;
+  min-height: 220px; resize: vertical; width: 100%;
+}
+.prompt-textarea:focus { outline: none; border-color: var(--accent); }
+
+.readonly-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border-soft);
+  font-size: 11px; font-weight: 700; color: var(--text-dim);
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.restart-badge {
+  font-size: 9.5px; font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--ogq-radius-full);
+  background: var(--warn-soft); color: var(--warn);
+  text-transform: none; letter-spacing: 0;
+}
+.row-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--border-soft); }
+.row-item:first-of-type { border-top: none; }
+.row-label { font-size: 12.5px; font-weight: 600; }
+.row-sub { font-size: 10.5px; color: var(--text-dim); margin-top: 2px; }
+.row-value { font-size: 11px; color: var(--text-muted); font-family: var(--ogq-font-mono); text-align: right; word-break: break-all; }
+
+.device-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--surface);
+  border-radius: var(--ogq-radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+}
+.device-row .device-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.no-devices { color: var(--text-dim); font-size: 11.5px; padding: 4px 0; }
+.device-add-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.device-add-row input { flex: 1; min-width: 90px; }
+
+/* ===== 자동화 엔진 (Node-RED 임베드) ===== */
+.automation-hint {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-md);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.automation-hint code {
+  font-family: var(--ogq-font-mono);
+  font-size: 11.5px;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: var(--ogq-radius-sm);
+  color: var(--accent);
+}
+.nodered-frame-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 560px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-lg);
+  overflow: hidden;
+  background: var(--bg);
+}
+.nodered-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  border: 0;
+  display: block;
+}
+.nodered-down {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg);
+  text-align: center;
+  padding: 24px;
+}
+.nodered-down-title { font-size: 14px; font-weight: 700; color: var(--danger); }
+.nodered-down-body { font-size: 12.5px; color: var(--text-muted); }
+.nodered-down-body code {
+  font-family: var(--ogq-font-mono);
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: var(--ogq-radius-sm);
+}
+.page-head-actions { display: flex; align-items: center; gap: 10px; }
+.conn-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--ogq-radius-full);
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+.conn-chip.ok { background: rgba(0, 195, 137, 0.14); color: var(--accent); }
+.conn-chip.bad { background: rgba(226, 18, 53, 0.14); color: var(--danger); }
+
+/* ===== MCP 센터 ===== */
+.mcp-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.mcp-card.on { border-color: rgba(0, 195, 137, 0.35); }
+.mcp-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.mcp-name { font-size: 14px; font-weight: 700; }
+.mcp-cmd {
+  font-family: var(--ogq-font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  word-break: break-all;
+}
+.mcp-error {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--danger);
+  font-family: var(--ogq-font-mono);
+  word-break: break-all;
+}
+.mcp-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mcp-tool {
+  font-family: var(--ogq-font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: var(--ogq-radius-full);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.mcp-none { margin-top: 8px; font-size: 11.5px; color: var(--text-dim); }
+
+/* ===== 로그인 / 최초 설정 오버레이 ===== */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(38, 45, 46, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--ogq-radius-xl);
+  padding: 28px 26px;
+}
+.auth-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+.auth-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.auth-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px; }
+.auth-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border-soft);
+  color: var(--text);
+  border-radius: var(--ogq-radius-md);
+  padding: 11px 13px;
+  font-size: 13.5px;
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+.auth-input:focus { outline: none; border-color: var(--accent); }
+.auth-btn { width: 100%; margin-top: 6px; padding: 11px; }
+.auth-skip {
+  width: 100%;
+  margin-top: 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ===== 사이드바 신원 표시 ===== */
+.identity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-radius: var(--ogq-radius-md);
+  margin-bottom: 8px;
+}
+.identity-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+.identity-action {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ===== 사용자 카드 ===== */
+.user-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.user-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.user-card-name { font-size: 14px; font-weight: 700; }
+.user-card-id { font-size: 11px; color: var(--text-dim); font-family: var(--ogq-font-mono); }
+.user-card-rooms { font-size: 12px; color: var(--text-muted); }
+.role-badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: var(--ogq-radius-full); }
+.role-badge.master { background: rgba(0, 195, 137, 0.14); color: var(--accent); }
+.role-badge.member { background: rgba(112, 63, 228, 0.14); color: var(--secondary); }
+.field-hint-inline { font-weight: 400; color: var(--text-dim); }
+
+.mcp-actions { display: flex; gap: 6px; margin-top: 10px; }
+.automation-hint.warn {
+  background: rgba(255, 152, 0, 0.08);
+  border-color: rgba(255, 152, 0, 0.3);
+  color: var(--text-muted);
+}
+
+/* ===== 기기 오프라인 표시 ===== */
+/* 담당 ESP32 노드가 꺼졌을 때. 조작해도 소용없다는 걸 분명히 보여준다. */
+.device-card.offline { opacity: 0.55; border-color: rgba(226, 18, 53, 0.35); }
+.offline-badge {
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--ogq-radius-full);
+  background: rgba(226, 18, 53, 0.14);
+  color: var(--danger);
+}
+.dc-note { font-size: 10.5px; color: var(--text-dim); margin-top: 6px; line-height: 1.4; }
+
+/* =====================================================================
+   아일랜드 + 카드 표면 (apple.com · toss)
+   클래스 이름은 그대로 두고 표면 처리만 덮어쓴다(마크업/JS 변경 없음).
+   ===================================================================== */
+
+/* apple.com은 바탕이 평평하다. 컬러 그라데이션을 깔면 바로 촌스러워진다. */
+body {
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+/* 공통 카드 표면: 흰 바탕 + 얇은 테두리 + 거의 안 보이는 그림자 */
+.sidebar,
+.card,
+.device-card,
+.cmdbar,
+.conn-card,
+.identity-row,
+.user-card,
+.mcp-card,
+.add-form,
+.room-manage-card,
+.settings-card,
+.auth-card,
+.automation-hint,
+.log-panel,
+.nodered-frame-wrap,
+.canvas-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* 떠 있는 아일랜드: 사이드바 */
+.sidebar {
+  margin: 14px 0 14px 14px;
+  height: calc(100vh - 28px);
+  border-radius: var(--r-island);
+  box-shadow: var(--shadow-island);
+}
+.card,
+.device-card,
+.cmdbar,
+.user-card,
+.mcp-card,
+.room-manage-card,
+.settings-card,
+.log-panel,
+.nodered-frame-wrap {
+  border-radius: var(--r-card);
+}
+.auth-card { border-radius: var(--r-island); box-shadow: var(--shadow-island); }
+.conn-card, .identity-row, .add-form { border-radius: var(--r-inner); }
+
+/* 안내문은 카드가 아니라 옅은 회색 판으로 — 카드가 너무 많으면 위계가 사라진다 */
+.automation-hint {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-inner);
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.automation-hint.warn {
+  background: var(--warn-soft);
+  border-color: #ffe0b2;
+  color: #8a5200;
+}
+
+.main { padding: 26px 26px 44px; }
+
+/* 기기 타일: Apple Home처럼 **켜지면 타일 자체가 물든다**.
+   어두운 테마에선 발광으로 표현했지만, 밝은 테마에선 채워진 배경이 더 분명하다. */
+.device-card { transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+.device-card.on {
+  background: var(--accent-soft);
+  border-color: #a8e6b9;
+  box-shadow: var(--shadow-soft);
+}
+.device-card.offline { opacity: 0.5; }
+
+/* 내비게이션: 선택 항목만 옅은 회색 알약 */
+.nav-item {
+  border-radius: var(--r-inner);
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-item:hover { background: var(--surface-2); color: var(--text); }
+.nav-item.active {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* 버튼: apple.com의 알약형 파란 버튼 */
+.btn-primary, .cmd-send, .add-form button, .auth-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 980px;          /* apple.com의 완전 알약 */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+.btn-primary:hover, .cmd-send:hover, .add-form button:hover, .auth-btn:hover { background: #0077ed; }
+.btn-primary:active, .cmd-send:active, .add-form button:active, .auth-btn:active { transform: scale(0.97); }
+
+.btn-ghost {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 980px;
+  font-weight: 500;
+}
+.btn-ghost:hover { background: var(--surface-3); }
+.btn-ghost.danger { color: var(--danger); }
+
+/* 입력 요소: toss처럼 옅은 회색 판, 포커스에 파란 링 */
+.auth-input, .add-form input, .device-add-row input, .field, .field-input,
+.search, .prompt-textarea, .course-select {
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-inner);
+  color: var(--text);
+}
+.auth-input::placeholder, .add-form input::placeholder, .field-input::placeholder,
+.search::placeholder, .prompt-textarea::placeholder { color: var(--text-dim); }
+.auth-input:focus, .add-form input:focus, .field:focus, .field-input:focus,
+.search:focus, .prompt-textarea:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* 토글: iOS 스위치 */
+.toggle-slider { background: #e3e3e8; transition: background 0.2s ease; }
+.toggle-slider::before { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16); transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1); }
+.toggle-switch input:checked + .toggle-slider { background: var(--accent); }
+
+/* 마이크 버튼: AI 보라 */
+.mic-btn { background: var(--secondary); box-shadow: 0 4px 14px rgba(175, 82, 222, 0.28); }
+
+/* 로그 패널만은 어둡게 둔다 — 터미널 출력은 어두운 바탕이 읽기 좋고,
+   "기계가 실제로 돌고 있다"는 인상을 준다. 밝은 패널에서 유일한 예외. */
+.log-panel {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #e8e8ed;
+}
+
+/* ===== 능동 제안 카드 =====
+   에이전트가 먼저 말을 거는 자리라 다른 카드와 구분되게 보라색(AI) 계열로 둔다. */
+.suggestion-card {
+  background: var(--secondary-soft);
+  border: 1px solid #e6cef5;
+  border-radius: var(--r-card);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.suggestion-top { display: flex; align-items: center; justify-content: space-between; }
+.suggestion-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; color: var(--secondary);
+}
+.suggestion-x {
+  background: transparent; border: none; color: var(--text-dim);
+  font-size: 14px; cursor: pointer; padding: 2px 6px; border-radius: var(--ogq-radius-sm);
+}
+.suggestion-x:hover { color: var(--text); }
+.suggestion-text { font-size: 15px; font-weight: 600; line-height: 1.5; }
+.suggestion-reason { font-size: 11.5px; color: var(--text-muted); }
+.suggestion-actions-list { display: flex; flex-direction: column; gap: 4px; }
+.suggestion-action {
+  font-family: var(--ogq-font-mono); font-size: 11px; color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.72); padding: 6px 10px; border-radius: 8px;
+  word-break: break-all;
+}
+.suggestion-action code { color: var(--secondary); }
+.suggestion-buttons { display: flex; gap: 8px; margin-top: 4px; }
+.suggestion-buttons button { padding: 9px 16px; font-size: 12.5px; }
+
+/* 일정 목록 */
+.event-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-top: 1px solid var(--border-soft);
+}
+.event-row:first-child { border-top: none; }
+.event-title { font-size: 13px; font-weight: 600; }
+.event-when { font-size: 11px; color: var(--text-dim); font-family: var(--ogq-font-mono); margin-top: 2px; }
+
+
+/* ===== 구글 캘린더 끼워 넣기 =====
+   일정을 직접 그리지 않는다. 사용자가 이미 쓰는 달력을 그대로 보여주는 쪽이,
+   우리가 흉내 낸 목록보다 언제나 더 정확하고 더 익숙하다.
+   구글 쪽 화면은 항상 흰 바탕이라, 어두운 화면에서도 일부러 흰 판처럼 보이게 둔다. */
+.cal-embed {
+  margin-top: 14px;
+  border-radius: var(--ogq-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: #ffffff;
+}
+.cal-embed iframe { display: block; width: 100%; border: 0; }
+.cal-note { margin-top: 8px; }
+
+/* ===== 한 줄 목록 =====
+   카드 하나에 항목 하나씩 쌓으면, 열 개만 넘어가도 "무엇이 등록돼 있나"를
+   한눈에 볼 수 없어 스크롤만 길어진다. 목록은 읽는 것이 아니라 훑는 것이다. */
+.list-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px;
+  border-top: 1px solid var(--border-soft);
+}
+.list-row:first-child { border-top: none; }
+.list-row:hover { background: var(--surface-2); }
+/* 버튼은 제목 **바로 뒤**에 붙는다.
+   줄 끝까지 밀어 두면 짧은 제목에서 480px 넘게 떨어져 뜨고(실측),
+   그러면 그 버튼이 어느 줄 것인지 눈으로 이을 수가 없다.
+   오른쪽 끝이 들쭉날쭉해지는 것을 감수하고 붙여 두는 쪽을 골랐다.
+   긴 제목은 520px 에서 끊고 말줄임표로 넘긴다. */
+.list-main { flex: 0 1 auto; min-width: 0; max-width: 520px; }
+.list-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.list-title .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list-sub {
+  font-size: 11px; color: var(--text-dim);
+  font-family: var(--ogq-font-mono); margin-top: 3px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* 날짜는 자리를 고정한다. 제목 길이에 따라 들쭉날쭉하면 날짜로 훑을 수 없다. */
+.list-when {
+  font-family: var(--ogq-font-mono); font-size: 11.5px;
+  color: var(--text-muted); width: 118px; flex-shrink: 0;
+}
+.list-actions { display: flex; gap: 6px; flex-shrink: 0; }
+/* 구글에서 온 일정: 지울 수 없으니 버튼 대신 어디서 고치는지만 적는다 */
+.list-note { font-size: 11px; color: var(--text-dim); white-space: nowrap; align-self: center; }
+.list-more {
+  width: 100%; text-align: left;
+  background: none; border: none; border-top: 1px solid var(--border-soft);
+  color: var(--text-dim); font-family: inherit; font-size: 11.5px;
+  padding: 10px 12px; cursor: pointer;
+}
+.list-more:hover { color: var(--text); }
+
+.tag {
+  font-size: 10.5px; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-muted);
+  font-weight: 600; flex-shrink: 0;
+}
+button.tag { border: none; font-family: inherit; cursor: pointer; }
+button.tag:hover { color: var(--text); }
+
+/* ===== 팝업 (추가 양식) =====
+   추가는 가끔 하는 일이고 목록은 늘 보는 것이다. 늘 보는 것 위에 가끔 쓰는
+   양식을 펼쳐 두면 목록이 화면 밖으로 밀려난다. 그래서 누를 때만 연다. */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 120; padding: 20px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--ogq-radius-lg);
+  width: 100%; max-width: 460px;
+  max-height: calc(100vh - 80px); overflow-y: auto;
+  padding: 20px;
+}
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.modal-title { font-size: 15px; font-weight: 700; }
+.modal-sub { font-size: 11.5px; color: var(--text-dim); margin-top: 5px; line-height: 1.55; }
+.modal-close {
+  background: none; border: none; color: var(--text-dim);
+  font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px;
+}
+.modal-close:hover { color: var(--text); }
+/* 좁은 팝업에서 칸을 가로로 늘어놓으면 글자가 잘린다. 세로로 쌓는다. */
+.modal .add-form { flex-direction: column; align-items: stretch; gap: 10px; }
+.modal .add-form input { width: 100%; }
+
+/* ===== AI 엔진 위치 뱃지 =====
+   집 안 모델인지 외부 API인지를 설정 화면에서 바로 읽을 수 있게 한다.
+   기본(집 안)은 녹색, 외부는 주황색 — 틀렸다는 뜻이 아니라 "지금 밖을 본다"는 표시다. */
+.engine-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.engine-badge.remote {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+  border-color: color-mix(in srgb, var(--warn) 34%, transparent);
+}
+.engine-badge.unknown {
+  color: var(--text-dim);
+  background: var(--surface);
+  border-color: var(--highlight);
+}
+
+/* ===== 에이전트가 만든 자동화 목록 ===== */
+.automation-list { display: flex; flex-direction: column; gap: 8px; }
+.automation-empty { color: var(--text-muted); font-size: 13px; padding: 10px 2px; }
+.automation-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--r-inner);
+  background: var(--surface);
+  border: 1px solid var(--highlight);
+}
+.automation-row-name { flex: 1; font-weight: 600; font-size: 14px; }
+.automation-row-state { font-size: 12px; color: var(--accent); }
+.automation-row-state.off { color: var(--text-dim); }
+.btn-ghost.danger { color: var(--danger); }
+
+/* ===== 방 단위 그룹 (Apple Home · SmartThings 방식) =====
+   기기를 평평한 격자로 늘어놓으면 "집"이 아니라 "장치 목록"으로 보인다.
+   방으로 묶으면 공간을 다루고 있다는 느낌이 생긴다. */
+.room-group { margin-bottom: 28px; }
+.room-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px 4px;
+}
+.room-group-name {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.room-group-sub { font-size: 13px; color: var(--text-dim); }
+.room-group-sub.on { color: var(--accent-strong); font-weight: 600; }
+
+/* 기기 관리는 평소엔 접어 둔다. 늘 펼쳐 두면 화면의 절반을 먹고,
+   관람객에게 보여줄 화면이 아니라 설정 화면처럼 보인다. */
+#deviceManageSection > .card-head { cursor: pointer; user-select: none; }
+#deviceManageSection.collapsed > *:not(.card-head) { display: none; }
+#deviceManageSection .card-head::after {
+  content: "▾";
+  margin-left: auto;
+  color: var(--text-dim);
+  transition: transform 0.18s ease;
+}
+#deviceManageSection.collapsed .card-head::after { transform: rotate(-90deg); }
+
+/* 방 그룹을 쓰면 바깥 컨테이너는 격자가 아니라 세로 흐름이어야 한다.
+   그대로 두면 방 그룹 자체가 격자 칸이 되어 방들이 가로로 나뉘고,
+   방 안의 기기는 좁은 열에 세로로 쌓인다(실제로 그렇게 나왔다). */
+#iotDeviceGrid { display: block; }
+#iotDeviceGrid .device-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.room-group:last-child { margin-bottom: 8px; }
+
+/* ===== 대시보드 다듬기 =====
+   명령창이 화면의 주인공이다. apple.com처럼 크고 여백 있게. */
+.cmdbar { padding: 8px 10px 8px 8px; }
+.cmd-input { font-size: 16px; }
+.cmd-input::placeholder { color: var(--text-dim); }
+.cmd-hint b { color: var(--text); font-weight: 600; }
+
+/* 기기 한눈에 보기: 오른쪽 열이 짧아 허전해 보였다. 점을 또렷하게,
+   행 간격을 넓혀 카드가 제 몫의 높이를 갖게 한다. */
+.glance-row { padding: 12px 0; }
+.glance-dot { width: 8px; height: 8px; background: #d2d2d7; }
+.glance-dot.on { background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.glance-name { font-size: 13.5px; }
+.glance-sub { font-size: 11.5px; color: var(--text-muted); }
+
+/* 통계 링: 라이트에서는 트랙이 너무 연하면 링이 떠 보인다. */
+.stat-card { padding: 18px; }
+
+/* AI 엔진 주소가 길어 제목을 밀어낸다. 줄여서 보여준다. */
+.card-sub.mono { word-break: break-all; }
+
+/* 집 컴퓨터 명령 수락 카드: 제안(보라)과 구분되게 주황 계열.
+   "정보 제안"이 아니라 "시스템을 바꾼다"는 신호다. */
+.command-card { background: var(--warn-soft); border-color: #ffdca8; }
+.command-card .suggestion-badge { color: #a35c00; }
+.command-output {
+  margin-top: 4px;
+  background: #1d1d1f;
+  color: #e8e8ed;
+  font-family: var(--ogq-font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  max-height: 220px;
+  overflow: auto;
+}
+
+/* 명령창과 안내문이 한 덩어리로 읽히게 붙인다. */
+.cmdbar { margin-bottom: 0; }
+.cmd-hint { margin-top: 10px; }
+
+/* 항상 듣기 토글 */
+.wake-toggle {
+  margin-left: 10px; padding: 3px 11px; font-size: 12px; font-weight: 600;
+  color: var(--text-muted); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 980px; cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.wake-toggle:hover { background: var(--surface-3); }
+.wake-toggle.on { color: #fff; background: var(--accent); border-color: var(--accent); }
+.wake-hint { margin-left: 8px; font-size: 12px; color: var(--text-muted); }
+.wake-hint b { color: var(--accent-strong); }
+
+/* ===== 음량 계기 (항상 듣기) =====
+   전시장에서 코드를 고칠 수 없을 때도 상태를 눈으로 읽을 수 있어야 한다.
+   막대가 표식(기준선)을 넘으면 말로 인식된다. 늘 넘어 있으면 방이 너무
+   시끄러운 것이고, 아무리 말해도 못 넘으면 마이크가 너무 멀다. */
+.wake-meter {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 8px; max-width: 420px;
+}
+.wake-meter-bar {
+  position: relative; flex: 1; height: 6px;
+  background: var(--border); border-radius: 999px; overflow: hidden;
+}
+.wake-meter-bar i {
+  display: block; height: 100%; width: 0;
+  background: var(--text-muted); border-radius: 999px;
+  transition: width .08s linear;
+}
+.wake-meter-bar i.hot { background: var(--accent); }
+/* 기준선. <s> 는 의미가 아니라 짧은 태그가 필요해서 쓴다. */
+.wake-meter-bar s {
+  position: absolute; top: -2px; width: 2px; height: 10px;
+  background: var(--secondary, #af52de); border-radius: 1px;
+  transition: left .2s linear;
+}
+.wake-meter-txt {
+  font-size: 11.5px; color: var(--text-muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.wake-meter-txt.warn { color: var(--danger, #ff3b30); font-weight: 600; }
+
+/* 최상위 규칙 — 읽기 전용으로 보여준다. 고칠 수 없다는 것이 눈에 보여야 한다. */
+.top-rules {
+  margin: 0 0 4px;
+  padding: 14px 16px;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--bg-subtle, rgba(127, 127, 127, 0.06));
+  color: var(--text-muted, inherit);
+  font: 400 12.5px/1.75 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}

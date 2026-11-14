@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOS</title>
+<!-- 젯슨에 붙은 1920×1080 모니터 전용 화면.
+     관제 패널(index.html)은 설정·등록까지 다루는 데스크톱 화면이라 조밀해서
+     3m 밖에서 읽히지 않는다. 이 화면은 **심사위원이 서서 보는 것**만 담는다.
+
+     가운데가 주인공이다. LED 가 켜지는 결과가 아니라,
+     "AI 가 스스로 어떤 도구를 골랐는가"가 보여야 리모컨과 구별된다. -->
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/kiosk.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <div class="brand-name">HOS</div>
+      <div class="brand-sub">Home Operating System</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="llm" id="llmChip">
+      <span class="llm-dot" id="llmDot"></span>
+      <span id="llmLabel">연결 확인 중</span>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+</header>
+
+<div id="fault" class="fault" hidden></div>
+
+<main class="grid">
+
+  <!-- 왼쪽: 모델하우스와 짝이 되는 칸 -->
+  <section class="panel">
+    <h2>집</h2>
+    <div id="rooms" class="rooms"><div class="empty">불러오는 중…</div></div>
+  </section>
+
+  <!-- 가운데: 이 화면의 이유 -->
+  <section class="panel stage">
+    <h2>HOS 가 하는 일</h2>
+    <div id="stream" class="stream">
+      <div class="idle">
+        <div class="idle-big">말을 걸어 주세요</div>
+        <div class="idle-sub">“에어컨 켜줘” · “나 이제 잘 거야” · “내일 손님 오셔”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오른쪽: 집이 아니라 '컴퓨터'를 다룬다는 증거 -->
+  <aside class="panel side">
+    <h2>집 컴퓨터</h2>
+    <div class="metrics">
+      <div class="metric"><div class="metric-v" id="mCpu">–</div><div class="metric-k">CPU</div></div>
+      <div class="metric"><div class="metric-v" id="mMem">–</div><div class="metric-k">메모리</div></div>
+      <div class="metric"><div class="metric-v" id="mTemp">–</div><div class="metric-k">온도</div></div>
+    </div>
+    <div class="host" id="mHost">–</div>
+
+    <h2 class="mt">일정</h2>
+    <div id="events" class="events"><div class="empty">불러오는 중…</div></div>
+  </aside>
+</main>
+
+<!-- 먼저 제안이 뜨면 화면을 가로질러 크게 보여준다. 시연의 결정적 장면이다. -->
+<div class="suggest" id="suggest" hidden>
+  <div class="suggest-badge">HOS 가 먼저 말을 걸었습니다</div>
+  <div class="suggest-text" id="suggestText"></div>
+  <div class="suggest-reason" id="suggestReason"></div>
+</div>
+
+<script src="/kiosk.js"></script>
+</body>
+</html>

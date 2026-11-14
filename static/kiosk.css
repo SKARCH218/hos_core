@@ -1,0 +1,208 @@
+/* 1920×1080 모니터 전용. 3m 밖에서 읽히는 것이 유일한 제약이다.
+   그래서 글자가 크고 한 화면에 들어가는 항목 수가 적다 — 관제 패널과 반대다. */
+
+:root {
+  --bg: #0b0b0f;
+  --panel: #15151c;
+  --panel-2: #1d1d26;
+  --line: #2a2a35;
+  --text: #f2f2f5;
+  --dim: #8e8e9a;
+  --accent: #34c759;     /* 켜짐 */
+  --primary: #0a84ff;    /* 들은 말 */
+  --tool: #bf5af2;       /* AI 가 고른 도구 — 화면의 주인공 */
+  --warn: #ff9f0a;
+  --danger: #ff453a;
+  --r: 18px;
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+          'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--text);
+  font-family: var(--font); letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 어두운 화면이라 커서가 떠 있으면 눈에 띈다. 키오스크에서는 숨긴다. */
+body { cursor: none; }
+
+/* ===== 머리 ===== */
+.top {
+  height: 96px; padding: 0 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 16px; }
+/* HOS 로고 마크 (3m 밖에서 보는 화면이라 넉넉히). */
+.mark {
+  width: 58px; height: 58px;
+  flex-shrink: 0;
+  background: var(--text);
+  -webkit-mask: url(/icons/hos-mark.svg) center / contain no-repeat;
+  mask: url(/icons/hos-mark.svg) center / contain no-repeat;
+}
+.brand-name { font-size: 30px; font-weight: 800; line-height: 1.05; }
+.brand-sub { font-size: 15px; color: var(--dim); margin-top: 3px; }
+
+.top-right { display: flex; align-items: center; gap: 26px; }
+.llm {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 18px; border-radius: 999px;
+  background: var(--panel-2); border: 1px solid var(--line);
+  font-size: 17px; font-weight: 600;
+}
+.llm-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--dim); }
+.llm.local .llm-dot { background: var(--accent); box-shadow: 0 0 0 5px rgba(52,199,89,.16); }
+.llm.cloud .llm-dot { background: var(--primary); box-shadow: 0 0 0 5px rgba(10,132,255,.16); }
+.llm.bad   .llm-dot { background: var(--danger); }
+.clock { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ===== 본문 3단 ===== */
+.grid {
+  height: calc(100% - 96px);
+  display: grid; grid-template-columns: 430px 1fr 430px;
+  gap: 22px; padding: 22px 26px;
+}
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 24px 26px;
+  display: flex; flex-direction: column; min-height: 0;
+}
+.panel h2 {
+  font-size: 16px; font-weight: 700; color: var(--dim);
+  letter-spacing: .06em; margin-bottom: 16px; flex-shrink: 0;
+}
+.panel h2.mt { margin-top: 26px; }
+.empty { color: var(--dim); font-size: 17px; }
+
+/* ===== 집 ===== */
+.rooms { overflow: hidden; display: flex; flex-direction: column; gap: 18px; }
+.room-name {
+  font-size: 15px; color: var(--dim); font-weight: 600; margin-bottom: 8px;
+}
+.dev {
+  display: flex; align-items: center; gap: 13px;
+  padding: 11px 0; border-top: 1px solid var(--line);
+}
+.dev:first-of-type { border-top: none; }
+.dot {
+  width: 13px; height: 13px; border-radius: 50%;
+  background: #3a3a45; flex-shrink: 0;
+  transition: background .25s, box-shadow .25s;
+}
+.dot.on { background: var(--accent); box-shadow: 0 0 0 6px rgba(52,199,89,.16); }
+.dev-name { font-size: 22px; font-weight: 600; }
+.dev-sub { margin-left: auto; font-size: 16px; color: var(--dim); }
+
+/* ===== 가운데: AI 가 하는 일 ===== */
+.stage { background: linear-gradient(180deg, #17171f 0%, #131319 100%); }
+.stream {
+  flex: 1; min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.idle { margin: auto; text-align: center; }
+.idle-big { font-size: 40px; font-weight: 700; color: #4a4a58; }
+.idle-sub { margin-top: 14px; font-size: 20px; color: #3a3a46; }
+
+.row {
+  border-radius: 14px; padding: 16px 20px;
+  border-left: 5px solid var(--line); background: var(--panel-2);
+  animation: rise .28s ease-out;
+  flex-shrink: 0;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+.row-k {
+  font-size: 13px; font-weight: 700; letter-spacing: .08em;
+  color: var(--dim); margin-bottom: 7px;
+}
+.row-t { font-size: 25px; font-weight: 600; line-height: 1.35; }
+.row-d { margin-top: 6px; font-size: 19px; color: var(--dim); }
+
+.row.heard { border-left-color: var(--primary); }
+.row.heard .row-k { color: var(--primary); }
+.row.heard .row-t::before { content: "“"; }
+.row.heard .row-t::after  { content: "”"; }
+
+/* 도구 칸이 가장 눈에 띄어야 한다. 이게 "스스로 골랐다"의 증거다. */
+.row.tool {
+  border-left-color: var(--tool);
+  background: linear-gradient(90deg, rgba(191,90,242,.14), rgba(191,90,242,.03));
+}
+.row.tool .row-k { color: var(--tool); }
+.row.tool .row-t { font-size: 27px; font-weight: 700; }
+.row.tool.failed { border-left-color: var(--danger); }
+.row.tool.failed .row-k { color: var(--danger); }
+
+.row.reply { border-left-color: var(--accent); }
+.row.reply .row-k { color: var(--accent); }
+
+.row.proactive {
+  border-left-color: var(--warn);
+  background: linear-gradient(90deg, rgba(255,159,10,.14), rgba(255,159,10,.03));
+}
+.row.proactive .row-k { color: var(--warn); }
+
+/* 보고 나서 말을 걸지 않기로 한 칸. 일부러 눌러 둔 색이다 —
+   일어난 일이 아니라 '일어나지 않기로 한 일'이라 눈에 먼저 띄면 안 된다. */
+.row.judged { border-left-color: var(--dim); opacity: .78; }
+.row.judged .row-k { color: var(--dim); }
+.row.judged .row-t { font-weight: 600; }
+
+/* ===== 오른쪽: 컴퓨터 ===== */
+.metrics { display: flex; gap: 12px; }
+.metric {
+  flex: 1; background: var(--panel-2); border-radius: 14px;
+  padding: 16px 10px; text-align: center;
+}
+.metric-v { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.metric-k { font-size: 14px; color: var(--dim); margin-top: 5px; }
+.host { margin-top: 12px; font-size: 15px; color: var(--dim); text-align: center; }
+
+.events { overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+.ev { display: flex; gap: 14px; align-items: baseline; }
+.ev-d {
+  font-size: 15px; color: var(--dim); font-variant-numeric: tabular-nums;
+  width: 96px; flex-shrink: 0;
+}
+.ev-t { font-size: 20px; font-weight: 600; }
+.ev-src {
+  font-size: 12px; color: var(--tool); border: 1px solid rgba(191,90,242,.4);
+  border-radius: 999px; padding: 2px 8px; margin-left: auto; flex-shrink: 0;
+}
+
+/* ===== 먼저 제안 ===== */
+.suggest {
+  position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%);
+  width: min(1180px, calc(100% - 100px));
+  background: linear-gradient(90deg, #3a2a05, #2a1f08);
+  border: 2px solid var(--warn); border-radius: 22px;
+  padding: 26px 36px; box-shadow: 0 20px 60px rgba(0,0,0,.6);
+  animation: rise .3s ease-out;
+}
+.suggest-badge {
+  font-size: 15px; font-weight: 700; letter-spacing: .06em;
+  color: var(--warn); margin-bottom: 10px;
+}
+.suggest-text { font-size: 36px; font-weight: 700; line-height: 1.3; }
+.suggest-reason { margin-top: 10px; font-size: 19px; color: #c8a86a; }
+
+/* 닿지 않을 때만 뜨는 띠. 3m 밖에서도 읽혀야 하므로 본문보다 크게 둔다. */
+.fault {
+  margin: 0 20px 14px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #3a1216;
+  border: 1px solid #7a2531;
+  color: #ffb4bd;
+  font-size: 22px;
+  font-weight: 600;
+}
+.fault[hidden] { display: none; }

@@ -1,0 +1,50 @@
+[package]
+name = "hos_core"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "hos_core"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["json", "ws"] }
+axum-server = { version = "0.7", features = ["tls-rustls"] }
+tower-http = { version = "0.6", features = ["trace"] }
+rcgen = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+async-openai = { version = "0.41", features = ["chat-completion"] }
+# /api/settings/ping이 LM Studio에 실제로 GET /models를 날려 왕복 시간을 재는 용도.
+# async-openai가 이미 쓰는 것과 같은 버전/기능이라 추가로 빌드되는 의존성은 없다.
+# multipart 는 게이트웨이에 받아쓸 음성 파일을 올리는 데 쓴다.
+reqwest = { version = "0.13", default-features = false, features = ["json", "multipart"] }
+# Node-RED 에디터의 /comms 웹소켓을 중계하기 위한 클라이언트측 구현.
+# 로컬 평문 ws://만 쓰므로 TLS 기능은 켜지 않는다(기본값에 TLS 없음).
+tokio-tungstenite = "0.26"
+futures-util = "0.3"
+
+rumqttc = "0.25"
+whisper-rs = "0.16"
+hound = "3.5"
+base64 = "0.22"
+rust-embed = "8"
+mime_guess = "2"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+# 비밀번호 해싱. 평문/단순 해시는 쓰지 않는다.
+argon2 = "0.5"
+# argon2의 솔트 생성에 쓰는 OsRng이 rand_core의 getrandom 기능 뒤에 가려져 있어 명시적으로 켠다.
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+uuid = { version = "1", features = ["v4"] }
+anyhow = "1"
+# 로그 패널 타임스탬프를 젯슨 로컬 시간(KST)으로 찍기 위한 localtime_r 용도로만 쓴다.
+libc = "0.2"
+
+# 메일(IMAP)을 지켜보는 데 쓰는 TLS. 웹 서버가 이미 쓰고 있는 rustls 를 그대로
+# 재사용하므로 새로 받아 빌드되는 암호 라이브러리가 없다.
+# IMAP 크레이트를 들이지 않은 이유는 src/mail.rs 머리말에 적었다.
+tokio-rustls = "0.26"
+rustls-native-certs = "0.8"

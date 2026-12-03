@@ -119,4 +119,4 @@ HOS_MQTT_MOCK=1 cargo run --release
 
 ---
 
-> 이 저장소는 비공개입니다. 포트폴리오에는 요약만 게시합니다.
+> 프로젝트 소개와 발표 자료는 포트폴리오에서 볼 수 있습니다: <https://skarch.dev/#p/hos>

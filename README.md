@@ -100,7 +100,7 @@ HOS_MQTT_MOCK=1 cargo run --release
 | 환경변수 | 기본값 | 설명 |
 |---|---|---|
 | `HOS_LM_STUDIO_BASE_URL` | (코드 참고) | LLM 서버 주소 |
-| `HOS_LM_STUDIO_API_KEY` | — | LLM 서버 키 (**반드시 환경변수로 주입**) |
+| `HOS_LM_STUDIO_API_KEY` | (비어 있음) | LLM 서버 키. 코드에 기본값이 없으며, 환경변수나 웹 패널 설정에서 넣는다. 비어 있으면 인증 없는 로컬 LM Studio로 간주하고, 키가 필요한 원격 STT/TTS는 꺼져 있다 |
 | `HOS_LM_STUDIO_MODEL` | `openai/gpt-oss-20b` | 사용 모델 |
 | `HOS_MQTT_HOST` / `HOS_MQTT_PORT` | `10.0.0.1` / `1883` | MQTT 브로커 |
 | `HOS_MQTT_MOCK` | `false` | `1`이면 실제 발행 없이 콘솔 출력 |

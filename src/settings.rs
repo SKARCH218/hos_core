@@ -708,8 +708,8 @@ mod tests {
     fn api_key_is_masked_for_the_browser() {
         assert_eq!(mask_api_key(""), "");
         assert_eq!(mask_api_key("short"), "••••");
-        let masked = mask_api_key("sk-lm-YfvFGEIN:xgAQDXYIw4TLBbf5mhfN");
+        let masked = mask_api_key("sk-lm-AbCdEfGh:0123456789abcdefghij");
         assert_eq!(masked, "sk-lm-••••");
-        assert!(!masked.contains("YfvFGEIN"));
+        assert!(!masked.contains("AbCdEfGh"));
     }
 }

@@ -36,8 +36,10 @@ impl Config {
             // 맥/젯슨이 같은 LAN에 있을 때는 HOS_LM_STUDIO_BASE_URL 환경변수로 덮어쓰면 된다.
             lm_studio_base_url: std::env::var("HOS_LM_STUDIO_BASE_URL")
                 .unwrap_or_else(|_| "http://10.8.2.100:1234/v1".to_string()),
-            lm_studio_api_key: std::env::var("HOS_LM_STUDIO_API_KEY")
-                .unwrap_or_else(|_| "sk-lm-YfvFGEIN:xgAQDXYIw4TLBbf5mhfN".to_string()),
+            // 키는 코드에 두지 않는다. HOS_LM_STUDIO_API_KEY 환경변수나 웹 패널 설정에서 넣는다.
+            // 비어 있으면 인증이 필요 없는 로컬 LM Studio로 보고 그대로 요청하고,
+            // 원격 STT/TTS처럼 키가 꼭 필요한 경로는 키가 있을 때만 켜진다.
+            lm_studio_api_key: std::env::var("HOS_LM_STUDIO_API_KEY").unwrap_or_default(),
             lm_studio_model: std::env::var("HOS_LM_STUDIO_MODEL")
                 .unwrap_or_else(|_| "openai/gpt-oss-20b".to_string()),
 

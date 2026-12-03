@@ -81,9 +81,16 @@ fn load_or_create_cert(dir: &std::path::Path) -> anyhow::Result<(Vec<u8>, Vec<u8
     let mut subject_alt_names = vec![
         "localhost".to_string(),
         "hos.local".to_string(),
-        "kimtaehun.local".to_string(),
         "127.0.0.1".to_string(),
     ];
+    // 이 기기의 mDNS 이름(<호스트명>.local)도 넣는다. 특정 이름을 코드에 박아두지 않는다.
+    if let Ok(out) = std::process::Command::new("hostname").output() {
+        let host = String::from_utf8_lossy(&out.stdout).trim().to_string();
+        let mdns = format!("{host}.local");
+        if !host.is_empty() && !subject_alt_names.iter().any(|s| s == &mdns) {
+            subject_alt_names.push(mdns);
+        }
+    }
     match std::process::Command::new("hostname").arg("-I").output() {
         Ok(out) => {
             let ips = String::from_utf8_lossy(&out.stdout);

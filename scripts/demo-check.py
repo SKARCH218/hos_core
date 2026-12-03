@@ -781,7 +781,7 @@ def check_mcp():
 
     # 파일이 **어디에** 생겨야 하는지는 박아두지 않는다.
     #
-    # 전에는 /home/kimtaehun/hos_notes 로 적혀 있었다. 그런데 2026-11-07 에
+    # 전에는 홈 아래 hos_notes 로 고정되어 있었다. 그런데 2026-11-07 에
     # MCP 가 보는 자리를 전시용 노트북(sshfs 로 건 ~/hos_laptop)으로 옮기자,
     # HOS 는 멀쩡히 파일을 썼는데 점검표만 빨간불이 됐다. 점검표가 제품보다
     # 먼저 낡으면 "되는데 안 된다고 하는" 상태가 된다 — 제일 나쁜 종류다.
@@ -792,7 +792,7 @@ def check_mcp():
             if a.startswith("/"):
                 roots.append(a)
     if not roots:
-        roots = ["/home/kimtaehun/hos_laptop", "/home/kimtaehun/hos_notes"]
+        roots = [os.path.join(HOME, "hos_laptop"), os.path.join(HOME, "hos_notes")]
 
     # **파일을 새로 만들라고 시키지 않는다.**
     #
@@ -921,7 +921,7 @@ def check_infra():
     ok("인프라", "HTTPS 로 서비스 중", status == 200, f"HTTP {status}")
 
     import os
-    cert = "/home/kimtaehun/hos_core/tls/fullchain.pem"
+    cert = os.path.join(ROOT, "tls", "fullchain.pem")
     has = os.path.exists(cert)
     if has:
         out = subprocess.run(["openssl", "x509", "-in", cert, "-noout", "-enddate", "-subject"],

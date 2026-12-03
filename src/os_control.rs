@@ -291,7 +291,7 @@ mod tests {
             vec!["df", "-h"],
             vec!["ps", "aux"],
             vec!["uptime"],
-            vec!["ls", "/home/kimtaehun"],
+            vec!["ls", "/home/user"],
             vec!["systemctl", "status", "hos-core"],
             vec!["journalctl", "-u", "hos-core", "-n", "50"],
         ] {
@@ -353,13 +353,13 @@ mod tests {
     #[test]
     fn secrets_are_never_readable_even_with_read_only_tools() {
         for c in [
-            vec!["cat", "/home/kimtaehun/hos_core/settings.json"],
+            vec!["cat", "/home/user/hos_core/settings.json"],
             vec!["cat", "settings.json"],
             vec!["head", "-5", "users.json"],
-            vec!["cat", "/home/kimtaehun/hos_core/tls-key.pem"],
+            vec!["cat", "/home/user/hos_core/tls-key.pem"],
             vec!["cat", "/etc/shadow"],
-            vec!["cat", "/home/kimtaehun/.ssh/id_ed25519"],
-            vec!["grep", "key", "/home/kimtaehun/hos_core/settings.json"],
+            vec!["cat", "/home/user/.ssh/id_ed25519"],
+            vec!["grep", "key", "/home/user/hos_core/settings.json"],
         ] {
             assert!(
                 matches!(classify(&argv(&c)), Classification::Denied(_)),

@@ -214,7 +214,7 @@ fn build_run_command_schema() -> Value {
                     "argv": {
                         "type": "array",
                         "items": { "type": "string" },
-                        "description": "실행할 명령을 쪼갠 배열. 예: [\"df\", \"-h\"] · [\"systemctl\", \"status\", \"hos-core\"] · [\"ls\", \"-la\", \"/home/kimtaehun\"]"
+                        "description": "실행할 명령을 쪼갠 배열. 예: [\"df\", \"-h\"] · [\"systemctl\", \"status\", \"hos-core\"] · [\"ls\", \"-la\", \"/home/user\"]"
                     },
                     "purpose": {
                         "type": "string",
@@ -1955,7 +1955,7 @@ mod tests {
     async fn secrets_are_refused_even_for_master() {
         let pending = crate::os_control::PendingCommands::default();
         let r = run_command(
-            &json!({"argv": ["cat", "/home/kimtaehun/hos_core/settings.json"], "purpose": "설정 확인"}),
+            &json!({"argv": ["cat", "/home/user/hos_core/settings.json"], "purpose": "설정 확인"}),
             true,
             &pending,
         )

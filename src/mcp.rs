@@ -89,7 +89,7 @@ pub fn build_ssh_server(
         return Err("접속 주소는 '-'로 시작할 수 없습니다.".into());
     }
     if destination.split_whitespace().count() != 1 {
-        return Err("접속 주소에 공백이 들어갈 수 없습니다. 예: kimtaehun@192.168.8.186".into());
+        return Err("접속 주소에 공백이 들어갈 수 없습니다. 예: user@192.168.0.10".into());
     }
     let remote_command = remote_command.trim();
     if remote_command.is_empty() {
@@ -712,9 +712,9 @@ mod ssh_transport_tests {
         build_ssh_server(
             "macbook",
             "거실 맥북",
-            "kimtaehun@192.168.8.186",
+            "user@192.168.0.10",
             "npx",
-            &["-y".into(), "@modelcontextprotocol/server-filesystem".into(), "/Users/kimtaehun/Documents".into()],
+            &["-y".into(), "@modelcontextprotocol/server-filesystem".into(), "/Users/user/Documents".into()],
         )
         .expect("유효한 설정")
     }
@@ -744,7 +744,7 @@ mod ssh_transport_tests {
     #[test]
     fn options_come_before_the_destination() {
         let c = cfg();
-        let dest = c.args.iter().position(|a| a == "kimtaehun@192.168.8.186").expect("주소 없음");
+        let dest = c.args.iter().position(|a| a == "user@192.168.0.10").expect("주소 없음");
         let batch = c.args.iter().position(|a| a == "BatchMode=yes").expect("BatchMode 없음");
         assert!(batch < dest, "옵션이 주소 뒤에 있음: {:?}", c.args);
         // 원격 명령은 주소 뒤에.
@@ -758,7 +758,7 @@ mod ssh_transport_tests {
         let tail: Vec<&str> = c.args.iter().skip_while(|a| *a != "npx").map(|s| s.as_str()).collect();
         assert_eq!(
             tail,
-            vec!["npx", "-y", "@modelcontextprotocol/server-filesystem", "/Users/kimtaehun/Documents"]
+            vec!["npx", "-y", "@modelcontextprotocol/server-filesystem", "/Users/user/Documents"]
         );
     }
 

@@ -3,7 +3,7 @@
     "id": "notes",
     "name": "메모 파일",
     "command": "mcp-server-filesystem",
-    "args": ["/home/kimtaehun/hos_notes"],
+    "args": ["/home/user/hos_notes"],
     "enabled": true
   }
 ]

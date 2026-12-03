@@ -393,7 +393,7 @@ async fn api_mcp_add(State(state): State<Arc<AppState>>, Json(body): Json<McpSer
 struct RemoteComputerBody {
     id: String,
     name: Option<String>,
-    /// user@host 형태. 예: kimtaehun@192.168.8.186
+    /// user@host 형태. 예: user@192.168.0.10
     host: String,
     /// 그 컴퓨터에서 에이전트에게 열어줄 경로. 여기 밖은 보이지 않는다.
     allowed_path: String,
